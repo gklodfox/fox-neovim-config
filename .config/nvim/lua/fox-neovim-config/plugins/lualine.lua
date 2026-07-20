@@ -118,7 +118,7 @@ function M.opts()
                 }
             },
             lualine_y = {
-                {require("opencode").statusline}, {"encoding", fmt = string.upper}, "filesize"
+                "fileformat", {"encoding", fmt = string.upper}, "filesize"
             },
             lualine_z = {{get_venv}, "branch"}
         },
