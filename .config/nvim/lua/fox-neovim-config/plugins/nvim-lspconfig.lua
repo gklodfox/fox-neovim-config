@@ -1,7 +1,14 @@
 local M = { 'neovim/nvim-lspconfig' }
-M.dependencies = { 'mason-org/mason.nvim', opts = {} }
+M.dependencies = {
+    { 'mason-org/mason.nvim', opts = {} },
+    'saghen/blink.cmp',
+}
 
 function M.init()
+    vim.lsp.config('*', {
+        capabilities = require('blink.cmp').get_lsp_capabilities(),
+    })
+
     vim.diagnostic.config({
         virtual_text = { enabled = true},
         virtual_lines = { enabled = false},

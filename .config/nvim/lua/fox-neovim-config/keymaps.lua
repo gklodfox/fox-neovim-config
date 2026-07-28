@@ -43,21 +43,11 @@ set_keybind({ "n" }, "<leader>fb", function() Snacks.picker.buffers() end, { des
 set_keybind({ "n" }, "<leader>fk", function() Snacks.picker.keymaps() end, { desc = "Find keymaps" })
 set_keybind({ "n" }, "<leader>fh", function() Snacks.picker.help() end, { desc = "Find help tags" })
 set_keybind({ "n" }, "<leader>fH", function() Snacks.picker.cliphist() end, { desc = "Find clipboard history" })
-set_keybind({ "n" }, "<leader>fo", function() vim.cmd([[Telescope vim_options]]) end,
-    { desc = "Lookup values of neovim settings" })
 set_keybind({ "n" }, "<leader>fD", function() Snacks.picker.diagnostics() end,
     { desc = "Search through workspace diagnostics" })
 set_keybind({ "n" }, "<leader>fd", function() Snacks.picker.diagnostics_buffer() end,
     { desc = "Search through buffer diagnostics" })
 set_keybind({ "n" }, "<leader>fp", function() Snacks.picker.projects() end, { desc = "Find project" })
-
-set_keybind({ "n" }, "<leader>rc", function() require("quarto.runner").run_cell() end, { desc = "run cell" })
-set_keybind({ "n" }, "<leader>ra", function() require("quarto.runner").run_above() end, { desc = "run cell and above" })
-set_keybind({ "n" }, "<leader>rA", function() require("quarto.runner").run_all() end, { desc = "run all cells" })
-set_keybind({ "n" }, "<leader>rl", function() require("quarto.runner").run_line() end, { desc = "run line" })
-set_keybind({ "n" }, "<leader>RA", function() require("quarto.runner").run_all(true) end,
-    { desc = "run all cells of all languages" })
-set_keybind({ "v" }, "<leader>r", function() require("quarto.runner").run_range() end, { desc = "run range" })
 
 set_keybind({ "n" }, "<leader>tt", "<cmd>Trouble diagnostics toggle<cr>", { desc = "Diagnostics (Trouble)" })
 set_keybind({ "n" }, "<leader>tT", "<cmd>Trouble diagnostics toggle filter.buf=0<cr>",
@@ -79,10 +69,6 @@ set_keybind({ "n" }, "<leader>tV", function()
     new_config.virtual_text = not new_config.virtual_text
     vim.diagnostic.config(new_config)
 end, { desc = "Toggle diagnostic virtual_text" })
-set_keybind({ "n" }, "<leader>vj", function()
-    require("jenkinsfile_linter").validate()
-end, { desc = "Validate Jenkinsfile" })
-
 -- set_keybind({ "n" }, "<leader>rc", require('remote-sshfs.api').connect, { desc = "Connect to remote host" })
 -- set_keybind({ "n" }, "<leader>re", require('remote-sshfs.api').edit, { desc = "Edit remote host" })
 set_keybind({"n"}, "gb", function() vim.cmd("LualineBuffersJump! " .. vim.v.count) end, {desc = "Go to buffer"})

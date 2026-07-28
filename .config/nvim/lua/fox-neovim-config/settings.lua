@@ -44,7 +44,6 @@ set_o.signcolumn = 'auto'
 set_o.winborder = 'rounded'
 
 -- MISC
-set_o.autochdir = true
 set_opt.wildignore:append{
     '*.o', '*.a', '__pycache__', '*.pyc', 'node_modules', '/venv', '*.txt',
     '/man', '/log', '/doc'

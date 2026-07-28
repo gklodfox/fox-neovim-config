@@ -16,7 +16,6 @@ M.dependencies = {
     "neovim/nvim-lspconfig",
     "stevearc/conform.nvim",
     "LittleEndianRoot/mason-conform",
-    "mfussenegger/nvim-lint",
     "rshkarin/mason-nvim-lint"
 }
 
