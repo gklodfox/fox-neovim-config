@@ -1,9 +1,15 @@
 ---@type LazyPluginSpec
 local M = { 'folke/snacks.nvim', }
 
+M.dependencies = { 'HiPhish/rainbow-delimiters.nvim' }
+
 M.priority = 1000
 M.lazy = false
 
+local rainbow_highlight = {
+    "RainbowRed", "RainbowYellow", "RainbowBlue", "RainbowOrange",
+    "RainbowGreen", "RainbowViolet", "RainbowCyan"
+}
 
 M.opts = {
     quickfile = { enabled = true },
@@ -27,17 +33,43 @@ M.opts = {
     scroll = { enabled = true },
     words = { enabled = true },
     bufdelete = { enabled = true },
+    -- snacks.indent.Config: `scope` and `chunk` below configure the indent
+    -- module's own current-scope highlight/chunk rendering. They must be
+    -- nested here -- top-level `scope`/`chunk` keys are a different module
+    -- (or don't exist) and get silently ignored.
     indent = {
-        priority = 1,
-        enabled = true,
         filter = function(buf, win)
             return vim.g.snacks_indent ~= false and vim.b[buf].snacks_indent ~= false and vim.bo[buf].buftype == ""
         end,
-        only_scope = true,
-        only_current = true,
-        hl = {
-            "RainbowRed", "RainbowYellow", "RainbowBlue", "RainbowOrange",
-            "RainbowGreen", "RainbowViolet", "RainbowCyan"
+        indent = {
+            priority = 200,
+            enabled = true,
+            -- only_scope = true,
+            only_current = true,
+            hl = rainbow_highlight,
+        },
+        scope = {
+            enabled = true,
+            priority = 200,
+            underline = true,
+            only_current = true,
+            hl = rainbow_highlight,
+        },
+        chunk = {
+            -- when enabled, scopes will be rendered as chunks, except for the
+            -- top-level scope which will be rendered as a scope.
+            enabled = true,
+            -- only show chunk scopes in the current window
+            only_current = true,
+            priority = 200,
+            hl = rainbow_highlight,
+            char = {
+                corner_top = "╭",
+                corner_bottom = "╰",
+                horizontal = "─",
+                vertical = "│",
+                arrow = ">",
+            },
         },
     },
     animate = {
@@ -45,35 +77,6 @@ M.opts = {
         fps = 120,
         easing = "linear",
         duration = 20,
-    },
-    scope = {
-        enabled = true,
-        priority = 200,
-        underline = true,
-        only_current = false,
-        hl = {
-            "RainbowRed", "RainbowYellow", "RainbowBlue", "RainbowOrange",
-            "RainbowGreen", "RainbowViolet", "RainbowCyan"
-        },
-    },
-    chunk = {
-        -- when enabled, scopes will be rendered as chunks, except for the
-        -- top-level scope which will be rendered as a scope.
-        enabled = true,
-        -- only show chunk scopes in the current window
-        only_current = false,
-        priority = 200,
-        hl = {
-            "RainbowRed", "RainbowYellow", "RainbowBlue", "RainbowOrange",
-            "RainbowGreen", "RainbowViolet", "RainbowCyan"
-        },
-        char = {
-            corner_top = "╭",
-            corner_bottom = "╰",
-            horizontal = "─",
-            vertical = "│",
-            arrow = ">",
-        },
     },
     notifier = { enabled = false },
     dashboard = {
@@ -536,7 +539,7 @@ M.opts = {
 
 -- M.dependencies = { 'Shatur/neovim-session-manager', }
 --
-function M.init()
+local function set_rainbow_highlights()
     vim.api.nvim_set_hl(0, "RainbowRed", { fg = "#E06C75" })
     vim.api.nvim_set_hl(0, "RainbowYellow", { fg = "#E5C07B" })
     vim.api.nvim_set_hl(0, "RainbowBlue", { fg = "#61AFEF" })
@@ -544,6 +547,24 @@ function M.init()
     vim.api.nvim_set_hl(0, "RainbowGreen", { fg = "#98C379" })
     vim.api.nvim_set_hl(0, "RainbowViolet", { fg = "#C678DD" })
     vim.api.nvim_set_hl(0, "RainbowCyan", { fg = "#56B6C2" })
+end
+
+function M.init()
+    set_rainbow_highlights()
+    -- highlight groups are cleared on colorscheme change, so reapply them
+    vim.api.nvim_create_autocmd("ColorScheme", { callback = set_rainbow_highlights })
+
+    local rainbow_delimiters = require("rainbow-delimiters")
+    vim.g.rainbow_delimiters = {
+        strategy = {
+            [""] = rainbow_delimiters.strategy["global"],
+            vim = rainbow_delimiters.strategy["local"],
+        },
+        query = { [""] = "rainbow-delimiters", lua = "rainbow-blocks" },
+        priority = { [""] = 110, lua = 210 },
+        highlight = rainbow_highlight,
+    }
+
     vim.api.nvim_create_autocmd("User", {
         pattern = "VeryLazy",
         callback = function()

@@ -9,9 +9,21 @@ function M.init()
         capabilities = require('blink.cmp').get_lsp_capabilities(),
     })
 
+    -- lazydev.nvim's library injection for `Snacks` doesn't reliably clear
+    -- the `undefined-global` diagnostic on already-open buffers (lua_ls gets
+    -- the updated workspace library but doesn't republish diagnostics for
+    -- it), so allowlist it explicitly here too.
+    vim.lsp.config('lua_ls', {
+        settings = {
+            Lua = {
+                diagnostics = { globals = { "vim", "Snacks" } },
+            },
+        },
+    })
+
     vim.diagnostic.config({
         virtual_text = { enabled = true},
-        virtual_lines = { enabled = false},
+        -- virtual_lines = { enabled = false},
         float = {
             source = true,
             header = "Diagnostics:",

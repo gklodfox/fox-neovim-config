@@ -6,3 +6,4 @@ poetry.lock
 /*.rockspec
 venv/
 disabled/
+node_modules/

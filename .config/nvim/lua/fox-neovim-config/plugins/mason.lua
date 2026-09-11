@@ -21,7 +21,7 @@ M.dependencies = {
 
 function M.opts()
     return {
-        lsp_servers = { "ast_grep", "bashls", "lua_ls", "markdown_oxide", "clangd", "autotools_ls", "groovyls",
+        lsp_servers = { "ast_grep", "bashls", "lua_ls", "markdown_oxide", "clangd", "autotools_ls",
             "yamlls", "docker_language_server", "neocmake", "gh_actions_ls", "cobol_ls", "jsonls", "ltex_plus",
             "html", "cssls", "taplo", "pylsp", "basedpyright" },
         linters     = { "luacheck", "markdownlint", "cpplint", "checkmake", "cmakelint", "yamllint",
@@ -34,10 +34,8 @@ function M.opts()
 end
 
 function M.config(_, opts)
-    require("mason").setup()
-
     require("mason-lspconfig").setup({ ensure_installed = opts.lsp_servers })
-    require("mason-conform").setup({ ensure_installed = opts.formatters })
+    require("mason-conform").setup({ ensure_installed = opts.formatters, automatic_installation = false })
     require("mason-nvim-lint").setup({ ensure_installed = opts.linters, ignore_install = { 'janet', 'ruby', 'inko', 'clj-kondo' } })
 end
 

@@ -25,6 +25,16 @@ function M.config(_, opts)
     local lint = require("lint")
     lint.linters_by_ft = opts.linters_by_ft
 
+    -- luacheck reads stdin, so it can't discover `.luacheckrc` from the
+    -- linted file's path -- point it at ours explicitly, regardless of cwd.
+    lint.linters.luacheck.args = {
+        "--formatter", "plain",
+        "--codes",
+        "--ranges",
+        "--config", vim.fs.joinpath(vim.fn.stdpath("config"), ".luacheckrc"),
+        "-",
+    }
+
     local lint_augroup = vim.api.nvim_create_augroup("nvim_lint", { clear = true })
     vim.api.nvim_create_autocmd({ "BufWritePost", "InsertLeave" }, {
         group = lint_augroup,

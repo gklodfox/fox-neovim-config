@@ -77,7 +77,11 @@ function M.opts()
             lualine_c = {
                 {
                     "diagnostics",
-                    sources = {"nvim_lsp"},
+                    -- "nvim_lsp" only counts diagnostics namespaced under
+                    -- "vim.lsp.*", which excludes nvim-lint's linters
+                    -- (luacheck, markdownlint, ...); "nvim_diagnostic" reads
+                    -- the whole vim.diagnostic API so both are counted.
+                    sources = {"nvim_diagnostic"},
                     sections = {"error", "warn", "info", "hint"},
                     diagnostics_color = {
                         error = "DiagnosticError", -- Changes diagnostics' error color.
