@@ -1,5 +1,7 @@
 local M = { 'akinsho/git-conflict.nvim' }
 
+M.enabled = false
+
 M.version = "*"
 
 function M.opts()

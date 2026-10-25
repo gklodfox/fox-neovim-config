@@ -1,4 +1,3 @@
-
 local M = {'let-def/texpresso.vim'}
 
 function M.config(_, _)
