@@ -23,9 +23,9 @@ function M.opts()
     return {
         lsp_servers = { "ast_grep", "bashls", "lua_ls", "markdown_oxide", "clangd", "autotools_ls",
             "yamlls", "docker_language_server", "neocmake", "gh_actions_ls", "cobol_ls", "jsonls", "ltex_plus",
-            "html", "cssls", "taplo", "pylsp", "basedpyright" },
+            "html", "cssls", "taplo", "pylsp" },
         linters     = { "luacheck", "markdownlint", "cpplint", "checkmake", "cmakelint", "yamllint",
-            "hadolint", "vint", "actionlint", "jsonlint", "htmlhint", "mypy" },
+            "hadolint", "vint", "actionlint", "jsonlint", "htmlhint", "mypy", "pylint" },
         formatters  = { "luaformatter", "cbfmt", "mdformat", "clang-format", "gersemi", "autopep8", "autoflake",
             "yamlfmt", "beautysh", "cmakelang", "fixjson", "latexindent", "tex-fmt", "isort", "yapf",
             "bibtex-tidy",
